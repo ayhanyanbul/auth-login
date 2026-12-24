@@ -1,7 +1,6 @@
 package com.bank.platform.user.service;
 
 import com.bank.platform.common.ConflictException;
-import com.bank.platform.user.model.Role;
 import com.bank.platform.user.model.User;
 import com.bank.platform.user.dto.UserRequest;
 import com.bank.platform.user.dto.UserResponse;
