@@ -5,7 +5,7 @@ spring:
     locale: tr
     locale-resolver: accept-header
   messages:
-    basename: i18n/common-messages,i18n/customer-messages,i18n/user-messages,i18n/auth-messages
+    basename: i18n/common-messages,i18n/customer-messages,i18n/user-messages,i18n/auth-messages, i18n/validation-messages
     fallback-to-system-locale: false
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5434/bank}

@@ -9,6 +9,8 @@ import com.bank.platform.customer.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Locale;
+
 @Service
 @RequiredArgsConstructor
 public class CustomerService {
@@ -20,14 +22,17 @@ public class CustomerService {
         if (customerRepository.existsByNationalId(request.nationalId())) {
             throw new ConflictException("customer.nationalIdExists");
         }
-        if (customerRepository.existsByEmail(request.email())) {
+
+        String email = request.email().toLowerCase(Locale.ROOT);
+
+        if (customerRepository.existsByEmail(email)) {
             throw new ConflictException("customer.emailExists");
         }
 
         Customer customer = Customer.builder()
                 .firstName(request.firstName())
                 .lastName(request.lastName())
-                .email(request.email())
+                .email(email)
                 .phone(request.phone())
                 .birthDate(request.birthDate())
                 .nationalId(request.nationalId())

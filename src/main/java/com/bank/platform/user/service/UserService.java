@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Locale;
 import java.util.Optional;
 
 @Service
@@ -23,15 +24,18 @@ public class UserService {
         if (userRepository.existsByUsername(request.username())) {
             throw new ConflictException("user.usernameInUse", request.username());
         }
-        if (userRepository.existsByEmail(request.email())) {
-            throw new ConflictException("user.emailInUse", request.email());
+
+        String email = request.email().toLowerCase(Locale.ROOT);
+
+        if (userRepository.existsByEmail(email)) {
+            throw new ConflictException("user.emailInUse", email);
         }
 
         User user = User.builder()
                 .username(request.username())
                 .firstName(request.firstName())
                 .lastName(request.lastName())
-                .email(request.email())
+                .email(email)
                 .role(request.role())
                 .passwordHash(passwordEncoder.encode(request.password()))
                 .build();
