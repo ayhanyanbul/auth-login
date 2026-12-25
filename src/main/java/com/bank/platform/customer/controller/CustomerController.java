@@ -4,6 +4,7 @@ import com.bank.platform.common.ApiResponse;
 import com.bank.platform.customer.dto.CreateCustomerRequest;
 import com.bank.platform.customer.dto.CustomerResponse;
 import com.bank.platform.customer.service.CustomerService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class CustomerController {
     private final CustomerService customerService;
 
+    @PreAuthorize("hasAuthority('CUSTOMER_MODERATE')")
     @PostMapping("/new-customer")
     public ResponseEntity<ApiResponse<CustomerResponse>> newCustomer(@Valid @RequestBody CreateCustomerRequest request) {
         CustomerResponse created = customerService.create(request);

@@ -25,6 +25,10 @@
     {
       "key": "accessToken",
       "value": ""
+    },
+    {
+      "key": "adminPassword",
+      "value": "Deneme1234"
     }
   ],
   "item": [
@@ -32,7 +36,7 @@
       "name": "Auth",
       "item": [
         {
-          "name": "Login",
+          "name": "Login (admin)",
           "request": {
             "method": "POST",
             "header": [
@@ -48,7 +52,49 @@
             "url": "{{baseUrl}}/api/auth/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Deneme1234\",\n  \"remember\": false\n}",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"{{adminPassword}}\",\n  \"remember\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('accessToken', pm.response.json().data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (şube)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ayse\",\n  \"password\": \"Deneme1234\",\n  \"remember\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -76,6 +122,37 @@
       ]
     },
     {
+      "name": "Roles",
+      "item": [
+        {
+          "name": "Create role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/roles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ROLE_YAZILIM_GELISTIRME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "Users",
       "item": [
         {
@@ -95,7 +172,7 @@
             "url": "{{baseUrl}}/api/users/new-user",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"admin\",\n  \"firstName\": \"Ayhan\",\n  \"lastName\": \"Admin\",\n  \"email\": \"admin@bank.local\",\n  \"password\": \"Deneme1234\",\n  \"role\": \"ADMIN\"\n}",
+              "raw": "{\n  \"username\": \"ayse\",\n  \"firstName\": \"Ayşe\",\n  \"lastName\": \"Demir\",\n  \"email\": \"ayse.demir@bank.local\",\n  \"password\": \"Deneme1234\",\n  \"roles\": [\n    \"ROLE_SUBE\"\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"

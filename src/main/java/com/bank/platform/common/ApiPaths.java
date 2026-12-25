@@ -20,4 +20,9 @@ public final class ApiPaths {
         public static final String ROOT = BASE + "/auth";
         public static final String LOGIN = "/login";
     }
+
+    public static final String[] PUBLIC = {
+            Auth.ROOT + Auth.LOGIN,
+            BASE + "/public/**"
+    };
 }

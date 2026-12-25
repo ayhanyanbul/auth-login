@@ -28,7 +28,7 @@ public class TokenService {
                 .expiresAt(expiresAt)
                 .subject(user.getId().toString())
                 .claim("username", user.getUsername())
-                .claim("roles", List.of(user.getRole().name()))
+                .claim("authorities", user.getAuthorities())
                 .build();
 
         String token = jwtEncoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();

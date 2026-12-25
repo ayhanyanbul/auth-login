@@ -1,5 +1,6 @@
 package com.bank.platform.user.service;
 
+import com.bank.platform.access.service.RoleService;
 import com.bank.platform.common.ConflictException;
 import com.bank.platform.user.model.User;
 import com.bank.platform.user.dto.UserRequest;
@@ -17,6 +18,7 @@ import java.util.Optional;
 public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final RoleService roleService;
 
     public UserResponse createUser(UserRequest request) {
 
@@ -35,8 +37,8 @@ public class UserService {
                 .firstName(request.firstName())
                 .lastName(request.lastName())
                 .email(email)
-                .role(request.role())
                 .passwordHash(passwordEncoder.encode(request.password()))
+                .roles(roleService.findByNames(request.roles()))
                 .build();
 
         User saved = userRepository.save(user);

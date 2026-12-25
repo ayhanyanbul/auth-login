@@ -5,6 +5,7 @@ import com.bank.platform.common.ApiResponse;
 import com.bank.platform.user.dto.UserRequest;
 import com.bank.platform.user.dto.UserResponse;
 import com.bank.platform.user.service.UserService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
     private final UserService userService;
 
+    @PreAuthorize("hasAuthority('USER_MODERATE')")
     @PostMapping(ApiPaths.Users.CREATE)
     public ResponseEntity<ApiResponse<UserResponse>> createUser(@Valid @RequestBody UserRequest request){
         UserResponse created = userService.createUser(request);
