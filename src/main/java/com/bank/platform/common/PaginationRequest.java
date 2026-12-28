@@ -11,9 +11,9 @@ import org.springframework.data.domain.Sort;
  * number 1'den baslar (Spring'in Pageable'i 0'dan baslar, cevirme burada yapilir).
  */
 public record PaginationRequest(
-        @Min(value = 1, message = "Page number must be at least 1") Integer number,
-        @Min(value = 1, message = "Page size must be at least 1")
-        @Max(value = 100, message = "Page size must be at most 100") Integer size
+        @Min(value = 1, message = "{validation.page.numberMin}") Integer number,
+        @Min(value = 1, message = "{validation.page.sizeMin}")
+        @Max(value = 100, message = "{validation.page.sizeMax}") Integer size
 ) {
     public static final int DEFAULT_NUMBER = 1;
     public static final int DEFAULT_SIZE = 10;

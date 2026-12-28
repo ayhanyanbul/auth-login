@@ -1,7 +1,8 @@
 package com.bank.platform.user.service;
 
+import com.bank.platform.common.error.ApiException;
+import com.bank.platform.user.error.UserErrorCode;
 import com.bank.platform.access.service.RoleService;
-import com.bank.platform.common.ConflictException;
 import com.bank.platform.user.model.User;
 import com.bank.platform.user.dto.UserRequest;
 import com.bank.platform.user.dto.UserResponse;
@@ -23,13 +24,13 @@ public class UserService {
     public UserResponse createUser(UserRequest request) {
 
         if (userRepository.existsByUsername(request.username())) {
-            throw new ConflictException("user.usernameInUse", request.username());
+            throw new ApiException(UserErrorCode.USERNAME_IN_USE, request.username());
         }
 
         String email = request.email().toLowerCase(Locale.ROOT);
 
         if (userRepository.existsByEmail(email)) {
-            throw new ConflictException("user.emailInUse", email);
+            throw new ApiException(UserErrorCode.USER_EMAIL_IN_USE, email);
         }
 
         User user = User.builder()

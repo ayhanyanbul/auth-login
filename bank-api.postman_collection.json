@@ -28,7 +28,7 @@
     },
     {
       "key": "adminPassword",
-      "value": "Deneme1234"
+      "value": "12345678"
     },
     {
       "key": "roleId",
@@ -218,6 +218,61 @@
               }
             }
           }
+        },
+        {
+          "name": "List roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/roles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pagination\": {\n    \"number\": 1,\n    \"size\": 10\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "name": "List permissions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/roles/permissions/list",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pagination\": {\n    \"number\": 1,\n    \"size\": 10\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -273,6 +328,58 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nationalId\": \"12345678901\",\n  \"firstName\": \"Ayşe\",\n  \"lastName\": \"Yılmaz\",\n  \"email\": \"ayse@example.com\",\n  \"phone\": \"5551234567\",\n  \"birthDate\": \"1990-05-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List customers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/customer/list",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pagination\": {\n    \"number\": 1,\n    \"size\": 10\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Customer detail",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/customer/detail",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"12345678901\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
