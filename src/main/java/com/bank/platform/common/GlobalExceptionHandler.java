@@ -1,6 +1,7 @@
 package com.bank.platform.common;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -25,6 +26,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<ApiResponse<Void>> handleConflict(ConflictException ex) {
         return respond(HttpStatus.CONFLICT, messages.get(ex.getMessageKey(), ex.getArgs()), null);
+    }
+
+    // Kontrol ile kayıt arasında başka bir istek aynı değeri yazarsa unique kısıtı devreye girer.
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleDataIntegrity(DataIntegrityViolationException ex) {
+        return respond(HttpStatus.CONFLICT, messages.get("common.dataConflict"), null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

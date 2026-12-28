@@ -29,6 +29,10 @@
     {
       "key": "adminPassword",
       "value": "Deneme1234"
+    },
+    {
+      "key": "roleId",
+      "value": ""
     }
   ],
   "item": [
@@ -142,6 +146,71 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"ROLE_YAZILIM_GELISTIRME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('roleId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add permissions to role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/roles/permissions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roleId\": \"{{roleId}}\",\n  \"permissions\": [\n    \"CUSTOMER_VIEW\",\n    \"CUSTOMER_MODERATE\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remove permissions from role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/roles/permissions/delete",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roleId\": \"{{roleId}}\",\n  \"permissions\": [\n    \"CUSTOMER_VIEW\",\n    \"CUSTOMER_MODERATE\"\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"

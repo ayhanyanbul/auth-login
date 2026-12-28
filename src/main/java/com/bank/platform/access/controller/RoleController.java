@@ -1,5 +1,7 @@
 package com.bank.platform.access.controller;
 
+import com.bank.platform.access.dto.PermissionRequest;
+import com.bank.platform.access.dto.PermissionResponse;
 import com.bank.platform.access.dto.RoleRequest;
 import com.bank.platform.access.dto.RoleResponse;
 import com.bank.platform.access.service.RoleService;
@@ -24,4 +26,17 @@ public class RoleController {
         RoleResponse created = roleService.newRole(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.created(created));
     }
+
+    @PreAuthorize("hasAuthority('USER_MODERATE')")
+    @PostMapping("/permissions")
+    public ResponseEntity<ApiResponse<PermissionResponse>> addPermissions(@Valid @RequestBody PermissionRequest request) {
+        return ResponseEntity.ok(ApiResponse.ok(roleService.addPermissions(request)));
+    }
+
+    @PreAuthorize("hasAuthority('USER_MODERATE')")
+    @PostMapping("/permissions/delete")
+    public ResponseEntity<ApiResponse<PermissionResponse>> removePermission(@Valid @RequestBody PermissionRequest request) {
+        return ResponseEntity.ok(ApiResponse.ok(roleService.removePermission(request)));
+    }
+
 }
