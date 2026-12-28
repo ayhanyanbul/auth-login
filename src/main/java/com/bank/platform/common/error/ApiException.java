@@ -1,6 +1,5 @@
 package com.bank.platform.common.error;
 
-/** İş kuralı hataları; HTTP durumu ve mesaj {@link ErrorCode} üzerinden gelir. */
 public class ApiException extends RuntimeException {
 
     private final transient ErrorCode errorCode;
