@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
     private final UserService userService;
 
-    @PreAuthorize("hasAuthority('USER_MODERATE')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping(ApiPaths.Users.CREATE)
     public ResponseEntity<ApiResponse<UserResponse>> createUser(@Valid @RequestBody UserRequest request){
         UserResponse created = userService.createUser(request);

@@ -2,9 +2,6 @@ package com.bank.platform.access.dto;
 
 import com.bank.platform.access.model.Permission;
 import com.bank.platform.access.model.Role;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;

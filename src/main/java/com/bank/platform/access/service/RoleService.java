@@ -7,17 +7,15 @@ import com.bank.platform.access.repository.PermissionRepository;
 import com.bank.platform.access.repository.RoleRepository;
 import com.bank.platform.common.ConflictException;
 import com.bank.platform.common.NotFoundException;
-import com.bank.platform.user.service.UserService;
-import jakarta.validation.Valid;
+import com.bank.platform.common.PageData;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -38,6 +36,10 @@ public class RoleService {
         return RoleResponse.from(saved);
     }
 
+    public PageData<RoleResponse> getAllRoles(Pageable pageable) {
+        return PageData.from(roleRepository.findAll(pageable).map(RoleResponse::from));
+    }
+
     public Set<Role> findByNames(Set<String> names) {
         List<Role> roles = roleRepository.findByNameIn(names);
         if (roles.size() != names.size()) {
@@ -46,21 +48,34 @@ public class RoleService {
         return new HashSet<>(roles);
     }
 
+
+    private List<Permission> findPermissions(Set<String> names) {
+        List<Permission> permissions = permissionRepository.findByNameIn(names);
+        if (permissions.size() != names.size()) {
+            throw new NotFoundException("permission.notFound");
+        }
+        return permissions;
+    }
+
     @Transactional
     public PermissionResponse addPermissions(PermissionRequest request){
         Role role = roleRepository.findById(request.roleId()).orElseThrow(() -> new NotFoundException("role.notFound"));
-        List<Permission> permissions = permissionRepository.findByNameIn(request.permissions());
-        if (permissions.size() != request.permissions().size()) {
-            throw new NotFoundException("permission.notFound");
-        }
+        List<Permission> permissions = findPermissions(request.permissions());
         role.getPermissions().addAll(permissions);
         return PermissionResponse.from(role);
+    }
+
+    public PageData<PermissionItem> getAllPermissions(Pageable pageable) {
+        return PageData.from(permissionRepository.findAll(pageable).map(PermissionItem::from));
     }
 
     @Transactional
     public PermissionResponse removePermission(PermissionRequest request) {
         Role role = roleRepository.findById(request.roleId()).orElseThrow(() -> new NotFoundException("role.notFound"));
-        role.getPermissions().removeIf(p -> request.permissions().contains(p.getName()));
+        List<Permission> permissions = findPermissions(request.permissions());
+        permissions.forEach(role.getPermissions()::remove);
         return PermissionResponse.from(role);
     }
+
+
 }
