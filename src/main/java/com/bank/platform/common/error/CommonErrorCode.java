@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 
 public enum CommonErrorCode implements ErrorCode {
 
+    CONCURRENT_MODIFICATION(HttpStatus.CONFLICT, "common.concurrentModification"),
     REQUEST_BODY_INVALID(HttpStatus.BAD_REQUEST, "common.bodyInvalid"),
     REQUEST_INVALID(HttpStatus.BAD_REQUEST, "common.requestInvalid"),
     RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "common.notFound"),

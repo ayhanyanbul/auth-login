@@ -33,6 +33,14 @@
     {
       "key": "roleId",
       "value": ""
+    },
+    {
+      "key": "iban",
+      "value": ""
+    },
+    {
+      "key": "toIban",
+      "value": ""
     }
   ],
   "item": [
@@ -380,6 +388,159 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nationalId\": \"12345678901\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Create account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/accounts/new-account",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"12345678901\",\n  \"currency\": \"TRY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('toIban', pm.collectionVariables.get('iban') || '');",
+                  "    pm.collectionVariables.set('iban', pm.response.json().data.iban);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List accounts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/accounts/list",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"12345678901\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deposit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/transactions/deposit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"iban\": \"{{iban}}\",\n  \"amount\": 100,\n  \"description\": \"Deposit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Withdraw",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/transactions/withdraw",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"iban\": \"{{iban}}\",\n  \"amount\": 30,\n  \"description\": \"Withdraw\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Transfer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/transfers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromIban\": \"{{iban}}\",\n  \"toIban\": \"{{toIban}}\",\n  \"amount\": 30,\n  \"description\": \"Transfer\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

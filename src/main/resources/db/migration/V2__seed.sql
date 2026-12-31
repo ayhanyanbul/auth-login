@@ -1,7 +1,8 @@
 insert into permissions (name) values
     ('CUSTOMER_VIEW'), ('CUSTOMER_MODERATE'),
     ('USER_VIEW'), ('USER_MODERATE'),
-    ('ROLE_MODERATE');
+    ('ROLE_MODERATE'),
+    ('ACCOUNT_VIEW'), ('ACCOUNT_MODERATE');
 
 insert into roles (name) values ('ROLE_ADMIN'), ('ROLE_SUBE');
 

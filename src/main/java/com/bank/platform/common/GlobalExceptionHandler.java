@@ -7,6 +7,7 @@ import com.bank.platform.common.error.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -22,10 +23,6 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * Bütün hata cevapları buradan çıkar. Spring MVC'nin kendi hataları (404, 405, 415...) da
- * {@link ResponseEntityExceptionHandler} üzerinden aynı formata çevrilir.
- */
 @Slf4j
 @RestControllerAdvice
 @RequiredArgsConstructor
@@ -38,14 +35,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return respond(ex.getErrorCode(), ex.getArgs());
     }
 
-    // Kontrol ile kayıt arasında başka bir istek aynı değeri yazarsa unique kısıtı devreye girer.
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Object> handleDataIntegrity(DataIntegrityViolationException ex) {
         log.warn("Veritabanı kısıtı ihlali", ex);
         return respond(CommonErrorCode.DATA_CONFLICT);
     }
 
-    // 401/403 SecurityErrorHandler'ın işi; aşağıdaki genel yakalayıcı bunları 500'e çevirmesin.
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<Object> handleOptimisticLock(OptimisticLockingFailureException ex) {
+        log.warn("Eş zamanlı güncelleme çakışması: {}", ex.getMessage());
+        return respond(CommonErrorCode.CONCURRENT_MODIFICATION);
+    }
+
     @ExceptionHandler({AccessDeniedException.class, AuthenticationException.class})
     public void rethrowSecurity(RuntimeException ex) {
         throw ex;
